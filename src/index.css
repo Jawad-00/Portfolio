@@ -1,0 +1,203 @@
+/* Space Grotesk — renders beautifully at all weights, no squish */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0; padding: 0;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0;
+  }
+
+  /* ── ALL HEADINGS: Space Grotesk at weight 700, zero squeeze ── */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;   /* barely -0.01, this is safe for Space Grotesk */
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  p, span, li, a, button, input {
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0;
+    line-height: 1.65;
+  }
+
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: #f8fafc; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 6px; }
+  ::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
+  .dark ::-webkit-scrollbar-track { background: #050810; }
+  .dark ::-webkit-scrollbar-thumb { background: #1e293b; }
+  ::selection { background: rgba(6,182,212,0.2); color: inherit; }
+}
+
+@layer utilities {
+  .font-display { font-family: 'Space Grotesk', sans-serif; }
+  .font-body    { font-family: 'DM Sans', sans-serif; }
+}
+
+/* ══════════════════════════════════════
+   NOTCH NAV  —  bigger, bolder
+══════════════════════════════════════ */
+.notch-nav {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  animation: notchIn 0.6s cubic-bezier(0.34,1.56,0.64,1) 0.2s both;
+}
+
+.notch-inner {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: rgba(255,255,255,0.92);
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 64px;
+  padding: 7px 10px 7px 24px;
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  box-shadow:
+    0 4px 32px rgba(0,0,0,0.1),
+    0 1px 4px rgba(0,0,0,0.05),
+    inset 0 1px 0 rgba(255,255,255,1);
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.dark .notch-inner {
+  background: rgba(8,14,28,0.92);
+  border: 1px solid rgba(6,182,212,0.18);
+  box-shadow:
+    0 4px 40px rgba(0,0,0,0.6),
+    0 0 0 1px rgba(6,182,212,0.06),
+    inset 0 1px 0 rgba(255,255,255,0.03);
+}
+
+.notch-inner:hover { box-shadow: 0 8px 50px rgba(0,0,0,0.14), 0 1px 4px rgba(0,0,0,0.07), inset 0 1px 0 rgba(255,255,255,1); }
+.dark .notch-inner:hover { box-shadow: 0 8px 50px rgba(0,0,0,0.7), 0 0 0 1px rgba(6,182,212,0.14); }
+
+.notch-logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  margin-right: 14px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.notch-link {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+  padding: 10px 16px;
+  border-radius: 60px;
+  color: #64748b;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  line-height: 1;
+}
+.notch-link:hover { color: #06b6d4; background: rgba(6,182,212,0.09); }
+.notch-link.active { color: #0891b2; background: rgba(6,182,212,0.1); font-weight: 600; }
+.dark .notch-link { color: #94a3b8; }
+.dark .notch-link:hover { color: #22d3ee; background: rgba(6,182,212,0.1); }
+.dark .notch-link.active { color: #22d3ee; background: rgba(6,182,212,0.14); }
+
+.notch-divider {
+  width: 1px; height: 26px;
+  background: rgba(0,0,0,0.1);
+  margin: 0 6px;
+  flex-shrink: 0;
+}
+.dark .notch-divider { background: rgba(255,255,255,0.08); }
+
+.notch-btn {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  padding: 10px 20px;
+  border-radius: 60px;
+  background: #06b6d4;
+  color: #000;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.notch-btn:hover { background: #22d3ee; box-shadow: 0 4px 20px rgba(6,182,212,0.4); transform: translateY(-1px); }
+
+.notch-icon-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  color: #64748b; background: transparent; border: none; cursor: pointer;
+  transition: all 0.2s ease; flex-shrink: 0;
+}
+.notch-icon-btn:hover { color: #06b6d4; background: rgba(6,182,212,0.09); }
+.dark .notch-icon-btn { color: #94a3b8; }
+.dark .notch-icon-btn:hover { color: #22d3ee; background: rgba(6,182,212,0.1); }
+
+/* Mobile nav */
+.mobile-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(255,255,255,0.97);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+.dark .mobile-nav {
+  background: rgba(5,8,16,0.97);
+  border-bottom: 1px solid rgba(6,182,212,0.1);
+}
+.mobile-menu-panel { animation: mobileMenuIn 0.25s ease forwards; }
+
+/* ══════════════════════════════════════
+   KEYFRAMES
+══════════════════════════════════════ */
+@keyframes float      { from{transform:translateY(0)} to{transform:translateY(-14px)} }
+@keyframes glowPulse  { 0%,100%{opacity:.5} 50%{opacity:1} }
+@keyframes blink      { 0%,100%{opacity:1} 50%{opacity:0} }
+@keyframes ping       { 75%,100%{transform:scale(2);opacity:0} }
+@keyframes notchIn {
+  from { opacity:0; transform:translateX(-50%) translateY(-18px) scale(0.93); }
+  to   { opacity:1; transform:translateX(-50%) translateY(0) scale(1); }
+}
+@keyframes mobileMenuIn { from{opacity:0;transform:translateY(-6px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+
+/* ══════════════════════════════════════
+   ANIMATION UTILITIES
+══════════════════════════════════════ */
+.animate-float        { animation: float 4s ease-in-out infinite alternate; }
+.animate-glow-pulse   { animation: glowPulse 3s ease-in-out infinite; }
+.animate-cursor-blink { animation: blink 1s step-end infinite; }
+.animate-ping-dot     { animation: ping 1.8s cubic-bezier(0,0,.2,1) infinite; }
